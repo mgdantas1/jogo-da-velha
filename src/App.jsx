@@ -11,9 +11,9 @@ export default function Board() {
 
     let status;
     if (winner) {
-        status = "Winner: " + winner;
+        status = "Vencedor: " + winner;
     } else {
-        status = "Next player: " + (xIsNext ? "X" : "O");
+        status = "Próximo jogador: " + (xIsNext ? "X" : "O");
     }
 
     function handleClick(i) {
@@ -54,32 +54,21 @@ export default function Board() {
 
 
 function calculateWinner(squares) {
-    const lines = []
-    
-    // criando o tabuleiro
-    let indice = 0
-    for (let i = 0; i < 3; i++) {
-        lines.push([]);
-        for (let c = 0; c < 3; c++) {
-            lines[i].push(indice);
-            indice++;
-        }
+  const lines = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6]
+  ];
+  for (let i = 0; i < lines.length; i++) {
+    const [a, b, c] = lines[i];
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a];
     }
-
-    let vencedor = null;
-    for (let i = 0; i < 3; i++) {
-        // verificando na linha
-        if (squares[i][0] && squares[i][0] === squares[i][1] && squares[i][0] === squares[i][2]) {
-            vencedor = squares[i][0];
-            return
-        }
-    }
-    // verificando na diagonal
-    if (squares[0][0] && squares[0][0] === squares[1][1] && squares[2][2]) {
-        vencedor = squares[0][0]
-    } 
-    if (squares[0][2] && squares[0][2] === squares[1][1] && squares[2][0]) {
-        vencedor = squares[0][2]
-    } 
-    return vencedor;
+  }
+  return null;
 }
