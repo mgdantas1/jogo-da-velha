@@ -13,7 +13,7 @@ export default function Board() {
     if (winner) {
         status = "Vencedor: " + winner;
     } else {
-        status = "Próximo jogador: " + (xIsNext ? "X" : "O");
+        status = "Jogador: " + (xIsNext ? "X" : "O");
     }
 
     function handleClick(i) {
@@ -29,6 +29,10 @@ export default function Board() {
         setSquares(nextSquare);
         setXIsNext(!xIsNext);
     };
+
+    function restartBoard() {
+        return window.location.reload();
+    }
     
     return (
         <>
@@ -48,6 +52,7 @@ export default function Board() {
                 <Square value={squares[7]} onSquareClick={() => handleClick(7)}/>
                 <Square value={squares[8]} onSquareClick={() => handleClick(8)}/>
             </div>
+            <button id='iniciar' onClick={restartBoard}>Iniciar</button>
         </>
     );
 }
